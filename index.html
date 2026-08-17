@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voltix | Next-Gen Cyberware &amp; Gadgets</title>
+  <style>
+    /* CSS Reset & Design Tokens */
+    :root {
+      --bg-dark: #07080c;
+      --card-bg: #0c0e17;
+      --row-even: rgba(16, 20, 32, 0.7);
+      --row-odd: rgba(10, 12, 20, 0.7);
+      --neon-cyan: #00e5ff;
+      --neon-magenta: #ff2bd6;
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      --font-mono: "Consolas", "Cascadia Code", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(0, 229, 255, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(255, 43, 214, 0.07) 0%, transparent 45%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2.5rem 1rem;
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1150px;
+    }
+
+    /* Store Header */
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .logo-container {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .logo-icon {
+      font-size: 2.2rem;
+      color: var(--neon-cyan);
+      text-shadow: 0 0 12px var(--neon-cyan);
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 
+        0 0 10px rgba(0, 229, 255, 0.8),
+        0 0 20px rgba(0, 229, 255, 0.4),
+        0 0 30px rgba(255, 43, 214, 0.3);
+    }
+
+    .tagline {
+      font-size: 1rem;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .tagline span {
+      color: var(--neon-magenta);
+      text-shadow: 0 0 8px rgba(255, 43, 214, 0.6);
+    }
+
+    /* Card Wrapper with Glowing Gradient Border */
+    .table-card {
+      position: relative;
+      background-image: 
+        linear-gradient(var(--card-bg), var(--card-bg)), 
+        linear-gradient(135deg, var(--neon-cyan), rgba(255, 43, 214, 0.8));
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      border: 1px solid transparent;
+      border-radius: 16px;
+      box-shadow: 
+        0 0 25px rgba(0, 229, 255, 0.12),
+        0 0 50px rgba(255, 43, 214, 0.08);
+      overflow: hidden;
+    }
+
+    /* Horizontal Scroll Wrapper for Mobile Responsiveness */
+    .table-wrapper {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Table Styling */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 820px;
+    }
+
+    caption {
+      padding: 1.25rem 1.5rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--neon-cyan);
+      background-color: rgba(0, 229, 255, 0.03);
+      border-bottom: 1px solid rgba(0, 229, 255, 0.15);
+      text-align: left;
+      text-shadow: 0 0 8px rgba(0, 229, 255, 0.4);
+    }
+
+    thead th {
+      background-color: rgba(5, 7, 12, 0.95);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 1rem 1.25rem;
+      border-bottom: 2px solid var(--neon-cyan);
+      box-shadow: 0 4px 12px rgba(0, 229, 255, 0.1);
+    }
+
+    thead th:nth-child(3) {
+      text-align: right;
+    }
+
+    tbody tr {
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    tbody tr:nth-child(odd) {
+      background-color: var(--row-odd);
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: var(--row-even);
+    }
+
+    /* Cyberpunk Row Hover Highlight */
+    tbody tr:hover {
+      background-color: rgba(0, 229, 255, 0.09);
+      box-shadow: inset 4px 0 0 var(--neon-cyan);
+    }
+
+    /* Cell Padding & Typography */
+    th[scope="row"], td {
+      padding: 1rem 1.25rem;
+      font-size: 0.95rem;
+      vertical-align: middle;
+    }
+
+    /* Scope Row Cell (Product Name) */
+    th[scope="row"] {
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 1rem;
+    }
+
+    /* Brand Accent */
+    .brand {
+      color: var(--neon-magenta);
+      font-weight: 600;
+      text-shadow: 0 0 6px rgba(255, 43, 214, 0.3);
+    }
+
+    /* Category Styling */
+    .category {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Monospace Specs & Right-aligned Price */
+    .spec {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .price {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--neon-cyan);
+      text-align: right;
+      text-shadow: 0 0 8px rgba(0, 229, 255, 0.4);
+    }
+
+    /* Rating Star Glyphs */
+    .rating {
+      color: #ffd700;
+      letter-spacing: 2px;
+      font-size: 1rem;
+      text-shadow: 0 0 6px rgba(255, 215, 0, 0.5);
+    }
+
+    /* Colored Stock Status Pills */
+    .badge {
+      display: inline-block;
+      padding: 0.3rem 0.75rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .badge.in-stock {
+      background-color: rgba(0, 230, 118, 0.12);
+      color: #00e676;
+      border: 1px solid rgba(0, 230, 118, 0.4);
+      box-shadow: 0 0 8px rgba(0, 230, 118, 0.25);
+    }
+
+    .badge.low {
+      background-color: rgba(255, 171, 0, 0.12);
+      color: #ffab00;
+      border: 1px solid rgba(255, 171, 0, 0.4);
+      box-shadow: 0 0 8px rgba(255, 171, 0, 0.25);
+    }
+
+    .badge.out {
+      background-color: rgba(255, 23, 68, 0.12);
+      color: #ff1744;
+      border: 1px solid rgba(255, 23, 68, 0.4);
+      box-shadow: 0 0 8px rgba(255, 23, 68, 0.25);
+    }
+
+    /* Footer & Stock Legend */
+    footer {
+      margin-top: 2rem;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      padding: 0 0.5rem;
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .legend-dot.in-stock { background-color: #00e676; box-shadow: 0 0 6px #00e676; }
+    .legend-dot.low { background-color: #ffab00; box-shadow: 0 0 6px #ffab00; }
+    .legend-dot.out { background-color: #ff1744; box-shadow: 0 0 6px #ff1744; }
+
+    .copyright {
+      letter-spacing: 0.5px;
+    }
+
+    /* Media Queries for Small Devices */
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2.2rem;
+      }
+      .tagline {
+        font-size: 0.85rem;
+      }
+      body {
+        padding: 1.5rem 0.75rem;
+      }
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* ===== Mobile: stacked cards (<=600px) ===== */
+    @media (max-width: 600px) {
+      .table-wrapper { overflow-x: visible; }
+      table { min-width: 0; }
+      caption { white-space: normal; }
+      thead {
+        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+        overflow: hidden; clip: rect(0 0 0 0); border: 0;
+      }
+      tbody tr {
+        display: block; margin: 0 0 1rem; border: 1px solid rgba(0, 229, 255, 0.28);
+        border-radius: 14px; background: var(--card-bg);
+        box-shadow: 0 0 18px -6px rgba(0, 229, 255, 0.35);
+        overflow: hidden;
+      }
+      tbody tr th[scope="row"] {
+        display: block; text-align: left; font-size: 1.05rem; letter-spacing: 0.01em;
+        padding: 0.85rem 1rem; color: var(--neon-cyan);
+        background: linear-gradient(90deg, rgba(0,229,255,0.10), rgba(255,43,214,0.06));
+        border-bottom: 1px solid rgba(0, 229, 255, 0.25);
+      }
+      tbody td {
+        display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+        padding: 0.6rem 1rem; text-align: right; border: none;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      }
+      tbody tr td:last-child { border-bottom: none; }
+      tbody td::before {
+        content: ""; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+        font-size: 0.68rem; color: var(--text-muted); text-align: left; flex: 0 0 auto;
+      }
+      td.brand::before { content: "Brand"; }
+      td.price::before { content: "Price"; }
+      td.category::before { content: "Category"; }
+      td.spec::before { content: "Key Spec"; }
+      td.rating::before { content: "Rating"; }
+      tbody td:last-child::before { content: "Stock"; }
+      td.spec { text-align: right; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="logo-container">
+        <span class="logo-icon">⚡</span>
+        <h1>Voltix</h1>
+      </div>
+      <p class="tagline">Next-Gen Gear <span>&amp; Cyberware Inventory</span></p>
+    </header>
+
+    <div class="table-card">
+      <div class="table-wrapper">
+        <table>
+          <caption>Hardware Specification &amp; Availability Directory</caption>
+          <thead>
+            <tr>
+              <th scope="col">Product Name</th>
+              <th scope="col">Brand</th>
+              <th scope="col">Price</th>
+              <th scope="col">Category</th>
+              <th scope="col">Key Spec</th>
+              <th scope="col">Rating</th>
+              <th scope="col">Stock</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Titan Pro 15</th>
+              <td class="brand">NovaTech</td>
+              <td class="price">$1899</td>
+              <td class="category">Laptop</td>
+              <td class="spec">15.6" OLED, 32GB RAM, RTX 4070</td>
+              <td class="rating">★★★★★</td>
+              <td><span class="badge in-stock">In Stock</span></td>
+            </tr>
+            <tr>
+              <th scope="row">AeroBuds X3</th>
+              <td class="brand">Soniq</td>
+              <td class="price">$149</td>
+              <td class="category">Earbuds</td>
+              <td class="spec">ANC, 32h battery, USB-C</td>
+              <td class="rating">★★★★☆</td>
+              <td><span class="badge in-stock">In Stock</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Pulse Watch 6</th>
+              <td class="brand">Kairo</td>
+              <td class="price">$329</td>
+              <td class="category">Smartwatch</td>
+              <td class="spec">AMOLED, ECG, 5-day battery</td>
+              <td class="rating">★★★★☆</td>
+              <td><span class="badge low">Low</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Vortex 4K Monitor</th>
+              <td class="brand">NovaTech</td>
+              <td class="price">$549</td>
+              <td class="category">Monitor</td>
+              <td class="spec">32" 4K 144Hz IPS</td>
+              <td class="rating">★★★★★</td>
+              <td><span class="badge in-stock">In Stock</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Nimbus Air Tablet</th>
+              <td class="brand">Lumio</td>
+              <td class="price">$699</td>
+              <td class="category">Tablet</td>
+              <td class="spec">11" 120Hz, 256GB, stylus</td>
+              <td class="rating">★★★★☆</td>
+              <td><span class="badge out">Out</span></td>
+            </tr>
+            <tr>
+              <th scope="row">GridKey Mechanical</th>
+              <td class="brand">Forge</td>
+              <td class="price">$119</td>
+              <td class="category">Keyboard</td>
+              <td class="spec">Hot-swap, RGB, wireless</td>
+              <td class="rating">★★★★★</td>
+              <td><span class="badge in-stock">In Stock</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Halo Cam 360</th>
+              <td class="brand">Optix</td>
+              <td class="price">$89</td>
+              <td class="category">Webcam</td>
+              <td class="spec">2K, auto-framing, HDR</td>
+              <td class="rating">★★★☆☆</td>
+              <td><span class="badge low">Low</span></td>
+            </tr>
+            <tr>
+              <th scope="row">ThunderDock 12</th>
+              <td class="brand">Kairo</td>
+              <td class="price">$199</td>
+              <td class="category">USB-C Hub</td>
+              <td class="spec">12-in-1, 100W PD, dual 4K</td>
+              <td class="rating">★★★★☆</td>
+              <td><span class="badge in-stock">In Stock</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Bass Cube Mini</th>
+              <td class="brand">Soniq</td>
+              <td class="price">$79</td>
+              <td class="category">Speaker</td>
+              <td class="spec">20W, IP67, 24h play</td>
+              <td class="rating">★★★★☆</td>
+              <td><span class="badge in-stock">In Stock</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer>
+      <div class="legend">
+        <div class="legend-item">
+          <span class="legend-dot in-stock"></span>
+          <span>In Stock (&gt;10 units)</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot low"></span>
+          <span>Low Stock (&lt;5 units)</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot out"></span>
+          <span>Out of Stock</span>
+        </div>
+      </div>
+      <div class="copyright">
+        &copy; Voltix Systems Inc. | All prices in USD
+      </div>
+    </footer>
+  </div>
+
+</body>
+</html>
